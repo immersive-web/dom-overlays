@@ -344,12 +344,12 @@ The following code requests DOM overlay as an optional feature.
 <pre highlight="js">
 let uiElement = document.getElementById('ui');
 navigator.xr.requestSession('immersive-ar', {
-    optionalFeatures: ['dom-overlay'],
-    domOverlay: { root: uiElement } }).then((session) => {
-    // session.domOverlayState.type is now set if supported,
-    // or is null if the feature is not supported.
-  }
-}
+  optionalFeatures: ['dom-overlay'],
+  domOverlay: { root: uiElement }
+}).then((session) => {
+  // If the overlay is enabled, session.domOverlayState.type gives its type.
+  // Otherwise, session.domOverlayState is null.
+});
 </pre>
 </div>
 
